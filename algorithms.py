@@ -20,7 +20,16 @@ def fast_power_mod(base: int, exp: int, mod: int) -> int:
     Target Time Complexity: O(log exp)
     """
     # TODO (Commit 3): Implement recursive repeated squaring in O(log exp) time
-    pass
+    if exp == 0:
+        return 1 % mod
+
+    p = fast_power_mod(base % mod, exp // 2, mod)
+    p_sq = (p * p) % mod
+
+    if exp % 2 == 1:
+        return ((base % mod) * p_sq) % mod
+    
+    return p_sq
 
 
 def total_file_size(node: dict[str, Any], ext: str | None = None) -> int:
